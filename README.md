@@ -183,10 +183,10 @@ python -m pytest
 Em desenvolvimento.
 
 ## Próximos passos
-*Melhorar a cobertura de testes
-*Adicionar testes para PUT e DELETE
-*Implementar persistência dos dados em banco de dados
-*Criar uma interface web para consumir a API
+-Melhorar a cobertura de testes
+-Adicionar testes para PUT e DELETE
+-Implementar persistência dos dados em banco de dados
+-Criar uma interface web para consumir a API
 
 O projeto está sendo desenvolvido como prática de conceitos de **APIs REST, FastAPI, validação de dados e operações CRUD**.
 
