@@ -25,6 +25,7 @@ Recipe-Book-Api/
 │       └── recipe.py
 │
 ├── tests/
+│   └── test_recipe.py
 │
 ├── requirements.txt
 └── README.md
@@ -33,12 +34,13 @@ Recipe-Book-Api/
 ## Funcionalidades
 
 A API permite:
-
-* Listar todas as receitas
-* Buscar uma receita pelo ID
-* Criar uma nova receita
-* Atualizar uma receita existente
-* Retornar erros quando uma receita não é encontrada
+- Listar todas as receitas
+- Buscar uma receita pelo ID
+- Criar uma nova receita
+- Atualizar uma receita existente
+- Deletar uma receita
+- Validar os dados enviados
+- Retornar erros para recursos inexistentes ou dados inválidos
 
 ## Modelo de receita
 
@@ -48,7 +50,8 @@ Cada receita possui:
 | ------------------ | -------- | ------------------------------ |
 | `id`               | `int`    | Identificador único da receita |
 | `name`             | `string` | Nome da receita                |
-| `description`      | `string` | Descrição da receita           |
+| `ingredients`      |`[list(str]` | Ingredientes                   |
+| `recipe`           | `string` | Descrição do modo de preparo da receita           |
 | `preparation_time` | `int`    | Tempo de preparo em minutos    |
 | `difficulty`       | `string` | Nível de dificuldade           |
 
@@ -80,9 +83,13 @@ Exemplo de requisição:
 
 ```json
 {
-  "name": "Bolo de Chocolate",
-  "description": "Bolo simples de chocolate",
-  "preparation_time": 45,
+  "name": "Ovos no Purgatório",
+  "ingredients": [
+    "2 ovos",
+    "1 lata de tomate pelado"
+  ],
+  "recipe": "Cozinhe os ingredientes e adicione os ovos.",
+  "preparation_time": 25,
   "difficulty": "Fácil"
 }
 ```
@@ -102,6 +109,10 @@ Exemplo:
   "preparation_time": 60,
   "difficulty": "Médio"
 }
+```
+### Deletar uma receita
+```http
+DELETE /recipes/{recipe_id}
 ```
 
 ## Como executar
@@ -164,12 +175,18 @@ http://127.0.0.1:8000/redoc
 Para executar os testes:
 
 ```bash
-pytest
+python -m pytest 
 ```
 
 ##  Status do projeto
 
 Em desenvolvimento.
+
+## Próximos passos
+*Melhorar a cobertura de testes
+*Adicionar testes para PUT e DELETE
+*Implementar persistência dos dados em banco de dados
+*Criar uma interface web para consumir a API
 
 O projeto está sendo desenvolvido como prática de conceitos de **APIs REST, FastAPI, validação de dados e operações CRUD**.
 
